@@ -11,14 +11,14 @@ const statusLabels: Record<MatchResult["status"], string> = {
 };
 
 const styles: Record<MatchResult["status"], string> = {
-  "auto-approve": "border-forest/25 bg-forest/10 text-forest",
-  "needs-review": "border-amber/30 bg-amber/10 text-amber",
-  blocked: "border-red-200 bg-red-50 text-red-700"
+  "auto-approve": "border-forest/20 bg-forest/[0.08] text-forest",
+  "needs-review": "border-amber/25 bg-amber/[0.09] text-amber",
+  blocked: "border-red-200/80 bg-red-50/80 text-red-700"
 };
 
 export function MatchScoreBadge({ result }: MatchScoreBadgeProps) {
   return (
-    <div className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] ${styles[result.status]}`}>
+    <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold ${styles[result.status]}`}>
       <span className="tabular-nums">{result.score}%</span>
       <span className="h-1 w-1 rounded-full bg-current opacity-70" />
       <span>{statusLabels[result.status]}</span>
